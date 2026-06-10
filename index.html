@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="title" content="CreatorCrop - Video Aspect Ratio & Crop Calculator">
+    <meta name="description" content="Free online video aspect ratio calculator for video editors. Convert horizontal video clips to vertical formats seamlessly without distortion.">
+    <meta name="keywords" content="video cropping tool, aspect ratio calculator, vertical video calculator, tiktok crop dimensions, video dimensions conversion">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CreatorCrop - Video Aspect Ratio & Crop Calculator">
+    <meta property="og:description" content="Calculate pixel-perfect frames for social media layouts instantly. Built for video editors and creators.">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="CreatorCrop - Video Aspect Ratio & Crop Calculator">
+    <meta property="twitter:description" content="Calculate horizontal to vertical aspect ratios instantly with accurate crop guide parameters.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorCrop - Video Aspect Ratio & Crop Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Custom scrollbar for dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans min-h-full flex flex-col justify-between antialiased">
+
+    <div class="w-full flex justify-center py-4 bg-gray-900/40 border-b border-gray-800/60 min-h-[90px]">
+        <div class="text-xs text-gray-500 uppercase tracking-widest flex items-center justify-center border border-dashed border-gray-700 px-8 py-2 rounded">
+            Advertisement Placeholder (Top)
+        </div>
+    </div>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 md:py-12">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                CreatorCrop
+            </h1>
+            <p class="text-gray-400 mt-2 text-sm md:text-base">
+                Calculate pixel-perfect crops for TikTok, Reels, Shorts, and YouTube instantly.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <div class="lg:col-span-5 bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-200 border-b border-gray-800 pb-3 flex justify-between items-center">
+                        <span>Configuration</span>
+                        <button id="resetBtn" type="button" class="text-xs px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors font-medium cursor-pointer">
+                            Reset
+                        </button>
+                    </h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Original Source Dimensions</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="origWidth" class="block text-xs text-gray-500 mb-1">Width (px)</label>
+                                <input type="number" id="origWidth" value="1920" min="1" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="origHeight" class="block text-xs text-gray-500 mb-1">Height (px)</label>
+                                <input type="number" id="origHeight" value="1080" min="1" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="targetPlatform" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Target Platform Preset</label>
+                        <select id="targetPlatform" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors cursor-pointer">
+                            <option value="9:16">TikTok / Reels / Shorts (9:16)</option>
+                            <option value="16:9">Standard YouTube (16:9)</option>
+                            <option value="1:1">Instagram Square Post (1:1)</option>
+                            <option value="16:9_tw">Twitter / X Post (16:9)</option>
+                            <option value="custom">Custom Ratio</option>
+                        </select>
+                    </div>
+
+                    <div id="customRatioContainer" class="hidden animate-fadeIn">
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Custom Target Aspect Ratio</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="customRatioW" class="block text-xs text-gray-500 mb-1">Ratio Width</label>
+                                <input type="number" id="customRatioW" value="4" min="1" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="customRatioH" class="block text-xs text-gray-500 mb-1">Ratio Height</label>
+                                <input type="number" id="customRatioH" value="5" min="1" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full py-2 flex justify-center border-t border-b border-gray-800/60 my-2">
+                    <div class="text-[10px] text-gray-600 uppercase tracking-widest border border-dashed border-gray-800 px-4 py-1 rounded">
+                        Inline Ad Placeholder
+                    </div>
+                </div>
+
+                <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 space-y-3">
+                    <h3 class="text-xs font-bold text-blue-400 uppercase tracking-widest">Crop Guide Instructions</h3>
+                    <p id="cropText" class="text-sm text-gray-300 leading-relaxed">
+                        Loading measurements...
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl shadow-md">
+                        <span class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Output Box Width</span>
+                        <span id="outputWidthDisplay" class="text-2xl font-bold text-emerald-400">0px</span>
+                    </div>
+                    <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl shadow-md">
+                        <span class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Output Box Height</span>
+                        <span id="outputHeightDisplay" class="text-2xl font-bold text-emerald-400">0px</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center min-h-[350px] md:min-h-[450px]">
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4 self-start">Dynamic Visual Mockup</span>
+                    
+                    <div class="relative w-full flex-grow flex items-center justify-center p-4 bg-gray-950/50 rounded-xl border border-gray-800/80 min-h-[280px]">
+                        
+                        <div id="visualCanvas" class="relative bg-gray-800/40 border-2 border-gray-600 transition-all duration-300 ease-out flex items-center justify-center overflow-hidden">
+                            <span id="sourceBadge" class="absolute top-2 left-2 text-[10px] bg-gray-900/80 px-2 py-0.5 rounded text-gray-400 font-mono select-none z-10">Original</span>
+                            
+                            <div id="cropZone" class="absolute bg-gradient-to-br from-blue-500/20 to-emerald-500/20 border-2 border-blue-400 shadow-2xl transition-all duration-300 ease-out flex items-center justify-center">
+                                <span class="text-xs text-blue-300 font-semibold px-2 py-1 bg-gray-950/80 rounded border border-blue-500/20 shadow font-mono select-none">Target Frame</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="w-full flex justify-center py-4 bg-gray-900/40 border-t border-gray-800/60 mt-8 min-h-[90px]">
+        <div class="text-xs text-gray-500 uppercase tracking-widest flex items-center justify-center border border-dashed border-gray-700 px-8 py-2 rounded">
+            Advertisement Placeholder (Bottom)
+        </div>
+    </div>
+
+    <footer class="w-full bg-gray-950 py-6 border-t border-gray-900 text-center text-xs text-gray-500">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p>&copy; 2026 CreatorCrop. Built for real-time workflow performance.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="about.html" class="hover:text-blue-400 transition-colors">About Us</a>
+                <span>&bull;</span>
+                <a href="privacy.html" class="hover:text-blue-400 transition-colors">Privacy Policy</a>
+                <span>&bull;</span>
+                <a href="terms.html" class="hover:text-blue-400 transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements Elements References
+        const origWidthInput = document.getElementById('origWidth');
+        const origHeightInput = document.getElementById('origHeight');
+        const targetPlatformSelect = document.getElementById('targetPlatform');
+        const customRatioContainer = document.getElementById('customRatioContainer');
+        const customRatioWInput = document.getElementById('customRatioW');
+        const customRatioHInput = document.getElementById('customRatioH');
+        
+        const outputWidthDisplay = document.getElementById('outputWidthDisplay');
+        const outputHeightDisplay = document.getElementById('outputHeightDisplay');
+        const cropText = document.getElementById('cropText');
+        
+        const visualCanvas = document.getElementById('visualCanvas');
+        const cropZone = document.getElementById('cropZone');
+        const sourceBadge = document.getElementById('sourceBadge');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Main Calculation Execution Engine
+        function calculateCrop() {
+            // Parse numerical parameters
+            const srcW = Math.max(1, parseInt(origWidthInput.value) || 0);
+            const srcH = Math.max(1, parseInt(origHeightInput.value) || 0);
+            
+            let targetRatioW = 16;
+            let targetRatioH = 9;
+
+            // Resolve Aspect Ratio Profiles
+            const selectedPlatform = targetPlatformSelect.value;
+            if (selectedPlatform === '9:16') {
+                targetRatioW = 9;
+                targetRatioH = 16;
+            } else if (selectedPlatform === '16:9' || selectedPlatform === '16:9_tw') {
+                targetRatioW = 16;
+                targetRatioH = 9;
+            } else if (selectedPlatform === '1:1') {
+                targetRatioW = 1;
+                targetRatioH = 1;
+            } else if (selectedPlatform === 'custom') {
+                targetRatioW = Math.max(0.1, parseFloat(customRatioWInput.value) || 1);
+                targetRatioH = Math.max(0.1, parseFloat(customRatioHInput.value) || 1);
+            }
+
+            // Calculate ratios values
+            const srcRatio = srcW / srcH;
+            const targetRatio = targetRatioW / targetRatioH;
+
+            let finalTargetW = 0;
+            let finalTargetH = 0;
+            let instructionHtml = '';
+
+            // Core Logic Matrix: Determine scale limits inside source footprint
+            if (srcRatio > targetRatio) {
+                // Source is wider than necessary (Pillarbox bounding / vertical slices required)
+                finalTargetH = srcH;
+                finalTargetW = Math.round(srcH * targetRatio);
+                
+                const totalCropX = srcW - finalTargetW;
+                const sideCropX = Math.round(totalCropX / 2);
+                
+                instructionHtml = `Keep the original full height of <strong>${srcH}px</strong>.<br class="mb-1">Crop <strong>${sideCropX}px</strong> from both the left and right borders of the clip.`;
+            } else if (srcRatio < targetRatio) {
+                // Source is taller than necessary (Letterbox bounding / horizontal slices required)
+                finalTargetW = srcW;
+                finalTargetH = Math.round(srcW / targetRatio);
+                
+                const totalCropY = srcH - finalTargetH;
+                const topBottomCropY = Math.round(totalCropY / 2);
+                
+                instructionHtml = `Keep the original full width of <strong>${srcW}px</strong>.<br class="mb-1">Crop <strong>${topBottomCropY}px</strong> from both the top and bottom borders of the clip.`;
+            } else {
+                // Ratios equal identically
+                finalTargetW = srcW;
+                finalTargetH = srcH;
+                instructionHtml = `Perfect Match! No physical crops required. Dimensions map cleanly onto destination targets.`;
+            }
+
+            // Display Digital Data metrics updates
+            outputWidthDisplay.innerText = `${finalTargetW} px`;
+            outputHeightDisplay.innerText = `${finalTargetH} px`;
+            cropText.innerHTML = instructionHtml;
+
+            // Execute Real-Time Visual Box Mapping Engine updates
+            renderVisualizerBox(srcW, srcH, finalTargetW, finalTargetH);
+        }
+
+        // Box Preview Sizing Vector Calculations
+        function renderVisualizerBox(srcW, srcH, tgtW, tgtH) {
+            // Frame container configuration settings
+            const parentContainer = visualCanvas.parentElement;
+            const maxBoundingWidth = parentContainer.clientWidth - 32; 
+            const maxBoundingHeight = parentContainer.clientHeight - 48;
+
+            const scaleFactor = Math.min(maxBoundingWidth / srcW, maxBoundingHeight / srcH);
+
+            // Compute pixel footprint rendering sizes
+            const canvasRenderW = srcW * scaleFactor;
+            const canvasRenderH = srcH * scaleFactor;
+            
+            const cropRenderW = tgtW * scaleFactor;
+            const cropRenderH = tgtH * scaleFactor;
+
+            // Apply style layout coordinates directly to viewport components
+            visualCanvas.style.width = `${canvasRenderW}px`;
+            visualCanvas.style.height = `${canvasRenderH}px`;
+            
+            cropZone.style.width = `${cropRenderW}px`;
+            cropZone.style.height = `${cropRenderH}px`;
+            
+            sourceBadge.innerText = `${srcW} × ${srcH}`;
+        }
+
+        // Toggle visibility handler for Custom Select Mode
+        function handlePlatformPresetChange() {
+            if (targetPlatformSelect.value === 'custom') {
+                customRatioContainer.classList.remove('hidden');
+            } else {
+                customRatioContainer.classList.add('hidden');
+            }
+            calculateCrop();
+        }
+
+        // Global Reset Initialization routine Function
+        function resetCalculator() {
+            origWidthInput.value = "1920";
+            origHeightInput.value = "1080";
+            targetPlatformSelect.value = "9:16";
+            customRatioWInput.value = "4";
+            customRatioHInput.value = "5";
+            customRatioContainer.classList.add('hidden');
+            calculateCrop();
+        }
+
+        // Event Subscription Matrix Setup
+        const inputHooks = [origWidthInput, origHeightInput, customRatioWInput, customRatioHInput];
+        inputHooks.forEach(hook => hook.addEventListener('input', calculateCrop));
+        
+        targetPlatformSelect.addEventListener('change', handlePlatformPresetChange);
+        resetBtn.addEventListener('click', resetCalculator);
+        window.addEventListener('resize', calculateCrop);
+
+        // System Startup Bootstrap
+        calculateCrop();
+    </script>
+</body>
+</html>
